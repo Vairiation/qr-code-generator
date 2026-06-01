@@ -1,0 +1,9 @@
+.container{
+    display: flex;
+    justify-content: space-evenly;
+}
+
+form {
+    display: flex;
+    flex-flow: column wrap;
+}
