@@ -5,22 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QR Code Generator</title>
     <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="vendor/qrcode.js"></script>
+    <script type="module" src="script.js"></script>
 </head>
 <body>
     <div class="container">
         <div class="left-column">
+            <h2>Type</h2>
             <ul>
                 <li>URL / Link</li>
                 <li>WiFi</li>
         </div>
         <div class="middle-column">
+            <h2>Input</h2>
             <form>
                 <input type="text">URL</input>
                 <input type="file">Logo</input>
             </form>
+            <button>Generate</button>
         </div>
         <div class="right-column">
-            <div>QR Code Preview Placeholder</div>
+            <h2>Preview</h2>
+            <div id="placeHolder">
+                <img id="qr-code" alt="This is your generated QR Code">
+            </div>
         </div>
     </div>
 </body>
