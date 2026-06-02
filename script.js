@@ -25,8 +25,6 @@ form.addEventListener('submit', function(event){ // adds event listener to form 
     url = document.querySelector('#url').value.trim(); // sets url variable as the url input from form
     
     renderQrCode(url);
-
-    console.log(url);
 }
 );
 
@@ -41,5 +39,3 @@ function renderQrCode() {
 }
 
 renderQrCode(EXAMPLEURL);
-
-console.log(url);
