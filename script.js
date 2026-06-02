@@ -14,19 +14,15 @@ When the form is submitted
 
 let typeNumber = 4;
 let errorCorrectionLevel = 'L';
-let EXAMPLEURL = 'example.com';
-let url = EXAMPLEURL;
 
 const form = document.querySelector('form');
 
 form.addEventListener('submit', function(event){ // adds event listener to form which triggers the below function
     event.preventDefault(); // prevents page reload
 
-    url = document.querySelector('#url').value.trim(); // sets url variable as the url input from form
-    
-    // renderQrCode(url);
+    let url = document.querySelector('#url').value.trim(); // sets url variable as the url input from form
 
-    if (document.querySelector('#url').value.trim() === '') {   
+    if (url === '') {   
     alert('No URL Was Submitted')
     }
 
@@ -36,14 +32,15 @@ form.addEventListener('submit', function(event){ // adds event listener to form 
 }
 );
 
-function renderQrCode() {
+//function to render QR code and URL
+function renderQrCode(data) {
     let qr = qrcode(typeNumber, errorCorrectionLevel); // by declaring variable in the function, it is refreshed each time the function runs
 
-    qr.addData(url); // add the url input as QR data
+    qr.addData(data); // add the url input as QR data
     qr.make(); // make the QR code
 
     document.getElementById('placeHolder').innerHTML = qr.createSvgTag(); // render the QR as SVG and place in Div
-    document.getElementById('urlPreview').textContent = url; // displays url used for qr code
+    document.getElementById('urlPreview').textContent = data; // displays url used for qr code
 }
 
-renderQrCode(url);
+renderQrCode('example.com');
