@@ -24,7 +24,15 @@ form.addEventListener('submit', function(event){ // adds event listener to form 
 
     url = document.querySelector('#url').value.trim(); // sets url variable as the url input from form
     
-    renderQrCode(url);
+    // renderQrCode(url);
+
+    if (document.querySelector('#url').value.trim() === '') {   
+    alert('No URL Was Submitted')
+    }
+
+    else {
+        renderQrCode(url);
+    };
 }
 );
 
@@ -35,7 +43,7 @@ function renderQrCode() {
     qr.make(); // make the QR code
 
     document.getElementById('placeHolder').innerHTML = qr.createSvgTag(); // render the QR as SVG and place in Div
-    document.getElementById('urlPreview').innerHTML = url; // displays url used for qr code
+    document.getElementById('urlPreview').textContent = url; // displays url used for qr code
 }
 
-renderQrCode(EXAMPLEURL);
+renderQrCode(url);
