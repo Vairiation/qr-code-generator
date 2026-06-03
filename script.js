@@ -15,7 +15,9 @@ When the form is submitted
 let typeNumber = 4;
 let errorCorrectionLevel = 'L';
 let qrFile = '';
+let hrefUrl = '';
 
+const EXAMPLE = 'example.com';
 const form = document.querySelector('form');
 
 
@@ -24,60 +26,54 @@ form.addEventListener('submit', function(event){ // adds event listener to form 
 
     let url = document.querySelector('#url').value.trim(); // sets url variable as the url input from form
 
-    if (url === '') {   
-    alert('No URL Was Submitted')
+    if (url === '' || url === EXAMPLE) {   
+        alert('No URL Was Submitted: Please enter the URL you want a QR code created for.');
+        renderQrCode(EXAMPLE);
+        downloadLink.href = '';
+        downloadLink.download = 'qr-code.svg';
+        downloadLink.innerHTML = '';
     }
 
     else {
         renderQrCode(url);
-        downloadFile(url);
+        updateDownloadLink();
     };
 }
 );
 
 //function to render QR code and URL
-function renderQrCode(i) { // i is used as the arbitrary parameter name for passing argument
+function renderQrCode(input) { // input is used as the arbitrary parameter name for passing argument
     const qr = qrcode(typeNumber, errorCorrectionLevel); // by declaring variable in the function, it is refreshed each time the function runs
     const urlPreview = document.getElementById('urlPreview');
     const placeHolder = document.getElementById('placeHolder');
 
-    qr.addData(i); // add the url input as QR data
+    qr.addData(input); // add the url input as QR data
     qr.make(); // make the QR code
 
     const svgString = qr.createSvgTag();
     qrFile = svgString;
 
     placeHolder.innerHTML = svgString; // render the QR as SVG and place in Div
-    urlPreview.textContent = i; // displays url used for qr code
+    urlPreview.textContent = input; // displays url used for qr code
 
 };
 
-function downloadFile() { // no need to use i argument since it's not used anywhere in function
+function updateDownloadLink() { // no need to use i argument since it's not used anywhere in function
     const downloadLink = document.querySelector('#downloadLink');
+
+    if (hrefUrl !== ''){
+    URL.revokeObjectURL(hrefUrl);
+    };
+
     const blob = new Blob([qrFile], {type: 'image/svg+xml'});
-    const hrefUrl = URL.createObjectURL(blob);
+    hrefUrl = URL.createObjectURL(blob);
     
     downloadLink.href = hrefUrl;
     downloadLink.download = 'qr-code.svg';
     downloadLink.innerHTML = 'Download File';
-
-
-    /*    
-    if (i === '') {
-        fileDownload.innerHTML = '';
-    }
-
-    if (i === 'example.com') {
-        fileDownload.innerHTML = '';
-    }
-
-    else {
-        fileDownload.innerHTML = 'Download File';
-    }
-    */    
 }
 
-renderQrCode('example.com'); // starting example qr code
+renderQrCode(EXAMPLE); // starting example qr code
 
 /*
 Pseudocode for creating the download feature:
