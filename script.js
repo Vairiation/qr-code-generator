@@ -14,11 +14,11 @@ When the form is submitted
 
 let typeNumber = 4;
 let errorCorrectionLevel = 'L';
-let qrFile = '';
 let hrefUrl = '';
 
 const EXAMPLE = 'example.com';
 const form = document.querySelector('form');
+const downloadLink = document.querySelector('#downloadLink');
 
 
 form.addEventListener('submit', function(event){ // adds event listener to form which triggers the below function
@@ -26,17 +26,21 @@ form.addEventListener('submit', function(event){ // adds event listener to form 
 
     let url = document.querySelector('#url').value.trim(); // sets url variable as the url input from form
 
-    if (url === '' || url === EXAMPLE) {   
-        alert('No URL Was Submitted: Please enter the URL you want a QR code created for.');
+    if (url === '') {   
         renderQrCode(EXAMPLE);
         downloadLink.href = '';
         downloadLink.download = 'qr-code.svg';
         downloadLink.innerHTML = '';
+        if (hrefUrl !== ''){
+            URL.revokeObjectURL(hrefUrl);
+            hrefUrl = '';
+        };
+        alert('No URL Was Submitted: Please enter the URL you want a QR code created for.');
     }
 
     else {
-        renderQrCode(url);
-        updateDownloadLink();
+        const svgString = renderQrCode(url); // stores the returned value of renderQrCode as svgString variable to be passed into update function
+        updateDownloadLink(svgString);
     };
 }
 );
@@ -51,21 +55,20 @@ function renderQrCode(input) { // input is used as the arbitrary parameter name 
     qr.make(); // make the QR code
 
     const svgString = qr.createSvgTag();
-    qrFile = svgString;
 
     placeHolder.innerHTML = svgString; // render the QR as SVG and place in Div
     urlPreview.textContent = input; // displays url used for qr code
 
+    return svgString;
+
 };
 
-function updateDownloadLink() { // no need to use i argument since it's not used anywhere in function
-    const downloadLink = document.querySelector('#downloadLink');
-
+function updateDownloadLink(input) { // no need to use i argument since it's not used anywhere in function
     if (hrefUrl !== ''){
     URL.revokeObjectURL(hrefUrl);
     };
 
-    const blob = new Blob([qrFile], {type: 'image/svg+xml'});
+    const blob = new Blob([input], {type: 'image/svg+xml'});
     hrefUrl = URL.createObjectURL(blob);
     
     downloadLink.href = hrefUrl;
