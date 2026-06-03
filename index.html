@@ -22,19 +22,20 @@
             <form>
                 <label for="url">URL</label>
                 <input id="url" type="text">
+                <label for=removeBackground>Remove Background</label>
+                <input id="removeBackground" type="checkbox">
                 <label for="logo">Logo</label>
-                <input id="logo" type="file">
+                <input id="logo" type="file" accept="image/svg+xml, image/png">
                 <button>Generate</button>
             </form>
         </div>
         <div class="right-column">
             <h2>Preview</h2>
-            <div id="placeHolder">
-                <!-- This is where the QR Code gets placed -->
-            </div>
-            <div id="urlPreview">
-            </div>
+            <div id="placeHolder"><!-- This is where the QR Code gets placed --></div>
+            <div id="urlPreview"></div>
             <a id="downloadLink" download="qr-code.svg" href="#"></a>
+            <div id="logoPreview"></div>
+
         </div>
     </div>
 </body>
